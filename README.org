@@ -16,7 +16,7 @@
 * Overview
 
 /bisos.gitlab/ is a BISOS package for running [[https://about.gitlab.com][GitLab CE]] from its Linux
-package as a BISOS Capability Bundle (CBS/CBM), browsable as =http://gitlab.here=.
+package as a BISOS Capability Bundle (CBS/CBM), browsable as =http://gitlab.internal=.
 
 *It is base code for a dedicated VM, not yet run.* GitLab is too large for a raw platform: its own
 baseline for one node is 8 vCPU and 16 GB of memory (8 GB as the stated minimum for
@@ -59,7 +59,7 @@ works:
   =/etc/gitlab/gitlab.rb= before installing the package --- which creates one only when it is
   absent --- and runs =reconfigure= after it.
 - *BISOS's nginx is the front.* The bundled nginx is disabled; workhorse listens on TCP loopback,
-  =127.0.0.1:24016= (banna's =gitlab= port), and =gitlab-wvd.pcs= proxies =gitlab.here= to it.
+  =127.0.0.1:24016= (banna's =gitlab= port), and =gitlab-wvd.pcs= proxies =gitlab.internal= to it.
 
 =gitlab.rb= also sets the memory-constrained settings of GitLab's own guide (Puma with no worker
 processes, Sidekiq concurrency 10, bundled monitoring off, faster memory release) and turns the
@@ -128,7 +128,7 @@ sudo gitlab-rake gitlab:check SANITIZE=true
 curl -s http://127.0.0.1:24016/-/health
 #+end_src
 
-Then browse =http://gitlab.here= and log in as =root= / =rawBisos-gitlab=. The first reconfigure
+Then browse =http://gitlab.internal= and log in as =root= / =rawBisos-gitlab=. The first reconfigure
 takes several minutes, and nginx answers 502 until workhorse is up.
 
 * Day-to-Day Admin: =gitlabAdmin.cs=

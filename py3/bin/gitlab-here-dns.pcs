@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 
 """ #+begin_org
-* ~[Summary]~ :: A =PlantedCmndService= for gitlab.here --- the /etc/hosts entry GitLab is browsed by
+* ~[Summary]~ :: A =PlantedCmndService= for gitlab.internal --- the /etc/hosts entry GitLab is browsed by
 #+end_org """
 
 from bisos.b import cs

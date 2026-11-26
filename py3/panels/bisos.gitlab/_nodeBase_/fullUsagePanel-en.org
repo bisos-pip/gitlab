@@ -41,7 +41,7 @@
 ####+END
 ** +
 ** Overview
-bisos.gitlab runs GitLab CE from its Linux package as a hereWeb capability at http://gitlab.here,
+bisos.gitlab runs GitLab CE from its Linux package as a hereWeb capability at http://gitlab.internal,
 for a dedicated VM: base code, not yet run. GitLab supervises its own services; BISOS's nginx fronts it.
 See [[file:../../../../README.org][README.org]] for what has and has not been checked, and the VM procedure.
 ** Entry points

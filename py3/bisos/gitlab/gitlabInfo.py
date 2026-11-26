@@ -17,7 +17,7 @@ tested in a dedicated VM. Nothing here has been run yet (see the README's untest
 under its own supervisor (gitlab-runsvdir.service, runit inside) and configures them with
 =gitlab-ctl reconfigure= (Chef) from /etc/gitlab/gitlab.rb. bisos.gitlab therefore writes no unit of
 its own: it writes gitlab.rb (once), installs the pinned package, and runs reconfigure. Its bundled
-nginx is disabled; BISOS's nginx proxies gitlab.here to workhorse on loopback.
+nginx is disabled; BISOS's nginx proxies gitlab.internal to workhorse on loopback.
 ** Status: Starting point --- base code, untested.
 ** /[[elisp:(org-cycle)][| Planned Improvements |]]/ :
 *** TODO First materialization, in a dedicated VM (Debian 13, 8 vCPU / 16 GB recommended).
@@ -93,7 +93,7 @@ class GitlabInfo:
     prometheusUser: str = "gitlab-prometheus"
 
     listenIp: str = "127.0.0.1"
-    fqdn: str = "gitlab.here"
+    fqdn: str = bannaTcpPorts.hereFqdn('gitlab')     # gitlab.internal
 
     # rawBisos convention would be user admin, password the service's name --- but GitLab's
     # administrator is "root", and GitLab refuses passwords shorter than 8 characters, so
@@ -248,7 +248,7 @@ sudo {info.gitlabCtl} reconfigure
 def gitlabRbContent(info: GitlabInfo = gitlabInfo) -> str:
     """The content /etc/gitlab/gitlab.rb is generated with. Written only when absent. Ruby.
 
-    Only what differs from GitLab's defaults: the .here URL, bundled nginx off and workhorse on TCP
+    Only what differs from GitLab's defaults: the .internal URL, bundled nginx off and workhorse on TCP
     loopback for BISOS's nginx, the banna account numbers, the memory-constrained settings, no
     phoning home, the rawBisos root password (applied once, when the database is created).
     """
@@ -294,7 +294,7 @@ gitaly['env'] = {{
   'GITALY_COMMAND_SPAWN_MAX_PARALLEL' => '2'
 }}
 
-## Not needed at .here scale.
+## Not needed at .internal scale.
 registry['enable'] = false
 gitlab_kas['enable'] = false
 

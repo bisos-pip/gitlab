@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """ #+begin_org
-* ~[Summary]~ :: A =CmndSvc= for assembling gitlab.here: the .here dns entry and the nginx vhost of GitLab.
+* ~[Summary]~ :: A =CmndSvc= for assembling gitlab.internal: the .internal dns entry and the nginx vhost of GitLab.
 #+end_org """
 
 ####+BEGIN: b:py3:cs:file/dblockControls :classification "cs-mu"
@@ -51,7 +51,7 @@ csInfo['cmndParts'] = 'IcmCmndParts[common] IcmCmndParts[param]'
 * [[elisp:(org-cycle)][| ~Description~ |]] :: [[file:/bisos/git/auth/bxRepos/blee-binders/bisos-core/PyFwrk/bisos-pip/bisos.cs/_nodeBase_/fullUsagePanel-en.org][BISOS CmndSvcs Panel]]   [[elisp:(org-cycle)][| ]]
 
 This is the assemble step of gitlab-cbs.pcs: after the sbom has installed GitLab
-with gitlab-ctl reconfigure, it registers =gitlab.here= (gitlab-here-dns.pcs) and installs and
+with gitlab-ctl reconfigure, it registers =gitlab.internal= (gitlab-here-dns.pcs) and installs and
 enables its nginx vhost (gitlab-wvd.pcs), which proxies to gitlab-workhorse on loopback.
 
 ** Status: Starting point
@@ -171,8 +171,8 @@ class examples(cs.Cmnd):
         #
 
         cs.examples.menuChapter('=Activation Commands=')
-        cmnd('hereDns', comment=" # gitlab.here in /etc/hosts")
-        cmnd('webVirtDom', comment=" # gitlab.here nginx vhost -> gitlab-workhorse")
+        cmnd('hereDns', comment=" # gitlab.internal in /etc/hosts")
+        cmnd('webVirtDom', comment=" # gitlab.internal nginx vhost -> gitlab-workhorse")
 
         cs.examples.menuChapter('=Full Update=')
         cmnd('fullUpdate', comment=" # hereDns + webVirtDom")

@@ -5,7 +5,7 @@
 * Overview and Relevant Pointers
 gitlab-cbs.pcs
 cbs: Capability Bundle Specification  -- Based on a cba-sysd.cs seed
-ws: An Web Service  --- /Service Component/ --- GitLab CE as gitlab.here
+ws: An Web Service  --- /Service Component/ --- GitLab CE as gitlab.internal
 n:  No Data    -- Materialization is purely based on Realm-BPO
 p:  Platform    -- Materialization is based on Platform-BPO (Site-BPO is not used)
 
@@ -15,7 +15,7 @@ in a rawBisosCbm materialization.
 The bundle: gitlabCbs-sbom.pcs, which runs gitlab-sbom.pcs (accounts, gitlab.rb, the pinned package,
 gitlab-ctl reconfigure) and gitlabUsage-sbom.pcs (glab); no systemd units of its own (GitLab runs its
 services under gitlab-runsvdir.service, which its package installs and enables); and
-gitlab-assemble.cs (gitlab.here dns + nginx vhost).
+gitlab-assemble.cs (gitlab.internal dns + nginx vhost).
 cba_seed takes one sbom, hence gitlabCbs-sbom.pcs rather than both names here.
 #+end_org """
 

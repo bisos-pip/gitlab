@@ -59,7 +59,7 @@ cases = [
     ('banna: git has a login shell',    sysAccts.sysAcctOf('git').shell == '/bin/sh'),
     ('deb pinned with sha256',          re.fullmatch(r'[0-9a-f]{64}', i.debSha256) is not None),
     ('deb URL carries the codename',    f'/pool/{i.debianCodename}/main/' in i.debUrl),
-    ('gitlab.rb: .here URL',            \"external_url 'http://gitlab.here'\" in rb),
+    ('gitlab.rb: .internal URL',            \"external_url 'http://gitlab.internal'\" in rb),
     ('gitlab.rb: bundled nginx off',    \"nginx['enable'] = false\" in rb),
     ('gitlab.rb: workhorse on loopback', f'listen_addr\\'] = \"127.0.0.1:{i.portNu}\"' in rb),
     ('gitlab.rb: banna uids',           \"user['uid'] = 520\" in rb and \"postgresql['uid'] = 523\" in rb),

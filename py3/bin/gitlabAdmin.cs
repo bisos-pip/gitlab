@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 """ #+begin_org
-* ~[Summary]~ :: A =CmndSvc= for admin-facing information about a host's =gitlab.here= GitLab CE
+* ~[Summary]~ :: A =CmndSvc= for admin-facing information about a host's =gitlab.internal= GitLab CE
   installation (dedicated VM): workhorse listener, login, gitlab-ctl, checks and config drift.
 #+end_org """
 
@@ -51,7 +51,7 @@ csInfo['cmndParts'] = 'IcmCmndParts[common] IcmCmndParts[param]'
 """ #+begin_org
 * [[elisp:(org-cycle)][| ~Description~ |]] :: [[file:/bisos/git/auth/bxRepos/blee-binders/bisos-core/PyFwrk/bisos-pip/bisos.cs/_nodeBase_/fullUsagePanel-en.org][BISOS CmndSvcs Panel]]   [[elisp:(org-cycle)][| ]]
 
-This is an admin-facing =CmndSvc= for a host's =gitlab.here= installation --- GitLab CE from its Linux
+This is an admin-facing =CmndSvc= for a host's =gitlab.internal= installation --- GitLab CE from its Linux
 package, in a dedicated VM: the workhorse listener, the rawBisos root login and where things live,
 =gitlab-ctl= for GitLab's own services, =gitlab-rake= checks, and a read-only =driftCheck= of gitlab.rb,
 the installed package version and the account numbers against =bisos.gitlab.gitlabInfo=.
@@ -303,7 +303,7 @@ class servicesInfo(cs.Cmnd):
         literal(f"sudo {gitlabInfo.gitlabCtl} tail   # every service's log")
         literal(f"sudo {gitlabInfo.gitlabCtl} reconfigure   # apply gitlab.rb (Chef; minutes)")
 
-        cs.examples.menuSection('/gitlab.here -- dns and nginx vhost/')
+        cs.examples.menuSection('/gitlab.internal -- dns and nginx vhost/')
         literal("gitlab-here-dns.pcs -i dnsCap_verify")
         literal("gitlab-wvd.pcs -i webVd_verify")
         literal("gitlab-assemble.cs -i fullUpdate   # both of the above, updated")
