@@ -26,4 +26,5 @@ from bisos.capability import cbmProc_seedInfo
 cbmProc_seedInfo.setup(
     capabilityName="gitlab",
     cbsSpec="/bisos/git/bxRepos/bisos-pip/gitlab/py3/bin/gitlab-cbs.pcs",
+    verifySpec="gitlabAdmin.cs -i driftCheck",
 )

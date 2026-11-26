@@ -385,6 +385,7 @@ class driftCheck(cs.Cmnd):
         _reportPackage()
         _reportAccounts()
 
+        print(_verdictLine("gitlab"))
         return cmndOutcome
 
 
@@ -393,9 +394,9 @@ def _reportPackage() -> None:
     got = subprocess.run(["dpkg-query", "-W", "-f=${Version}", "gitlab-ce"],
                          capture_output=True, text=True).stdout.strip()
     if not got:
-        print("  not installed")
+        _problem("  not installed")
     elif got != gitlabInfo.version:
-        print(f"  installed {got}, the pin is {gitlabInfo.version}")
+        _problem(f"  installed {got}, the pin is {gitlabInfo.version}")
     else:
         print(f"  {got} as pinned")
 
@@ -407,7 +408,7 @@ def _reportAccounts() -> None:
         try:
             got = pwd.getpwnam(name).pw_uid
         except KeyError:
-            print(f"  missing  {name}   (banna: {want})")
+            _problem(f"  missing  {name}   (banna: {want})")
             continue
         print(f"  {name} {got}" + ("" if got == want else f"   differs: banna assigns {want}"))
 
@@ -426,11 +427,11 @@ def _reportTextDrift(livePath, generated) -> None:
     """Structured files (YAML, INI): a unified diff against the generator."""
     print(f"* {livePath}")
     if not _exists(livePath):
-        print("  not installed")
+        _problem("  not installed")
         return
     liveText = pyRunAs.as_root_readFromFile(livePath)
     if not liveText:
-        print(f"  cannot read {livePath}")
+        _problem(f"  cannot read {livePath}")
         return
     diff = textDrift(liveText, generated)
     if diff:
@@ -438,6 +439,25 @@ def _reportTextDrift(livePath, generated) -> None:
             print(f"  {line}")
     else:
         print("  agrees with the generator")
+
+
+# The verdict of driftCheck, for bisos.capability's cbm_verify, which reads the last line
+# "<name> verify: ok|fail ..." and not the exit code (bisos-pip/b Stage 4). A diff against a
+# generator is a finding, not a problem: hand overrides are legitimate. A problem is what
+# _problem() prints: something not installed, unreadable, unpinned or missing.
+_problems: list[str] = []
+
+
+def _problem(line: str) -> None:
+    print(line)
+    _problems.append(line.strip())
+
+
+def _verdictLine(name: str) -> str:
+    if not _problems:
+        return f"{name} verify: ok"
+    shown = "; ".join(_problems[:3]) + (f"; and {len(_problems) - 3} more" if len(_problems) > 3 else "")
+    return f"{name} verify: fail {len(_problems)} problem(s): {shown}"
 
 
 ####+BEGIN: blee:bxPanel:foldingSection :outLevel 0 :sep nil :title "Main" :anchor ""  :extraInfo "Framework DBlock"
